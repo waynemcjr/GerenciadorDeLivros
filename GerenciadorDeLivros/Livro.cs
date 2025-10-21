@@ -37,12 +37,10 @@ namespace GerenciadorDeLivros
             return this.categoria;
         }
 
-        public void ExibirInfo()
-        {
-            Console.WriteLine($"Titulo: {this.titulo}");
-            Console.WriteLine($"Autor: {this.autor}");
-            Console.WriteLine($"Categoria: {this.categoria}");
-        }
+        //public void ExibirInfo()
+        //{
+        //    Console.WriteLine($"Titulo: {this.titulo}, Autor: {this.autor}, Categoria: {this.categoria}");
+        //}
             
     }
 }

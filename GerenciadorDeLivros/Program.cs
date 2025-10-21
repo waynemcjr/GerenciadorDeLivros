@@ -49,25 +49,26 @@ else
         reader.Close();
     }
 
-    string[] linhas = File.ReadAllLines(fullPath);
-
-    Livro livro;
-
-    for (int i = 1; i < linhas.Length; i++)
+    StreamReader reader2 = new StreamReader(fullPath);
+    string linha;
+    while ((linha = reader2.ReadLine()) != null)
     {
-        livro = new Livro();
-        string titulo = linhas[i];
-        string autor = linhas[++i];
-        string categoria = linhas[++i];
+        var dados = linha.Split(',');
+        Livro livro = new Livro();
+
+        string titulo = dados[0];
+        string autor = dados[1];
+        string categoria = dados[2];
 
         livro.setTitulo(titulo);
         livro.setAutor(autor);
         livro.setCategoria(categoria);
 
         livros.Add(livro);
-        i = i + 3;
     }
+    reader2.Close();
 }
+
 
 do
 {
@@ -99,10 +100,10 @@ do
             }
             else
             {
-                foreach (Livro l in livros)
+                foreach (Livro lv in livros)
                 {
                     Console.Write("-----------------------------------------\n");
-                    l.ExibirInfo();
+                    Console.WriteLine($"Titulo: {lv.getTitulo()}, Autor: {lv.getAutor()}, Categoria: {lv.getCategoria()}");
                     Console.Write("-----------------------------------------\n");
                 }
             }
@@ -116,7 +117,7 @@ do
             {
 
             }
-                break;
+            break;
         case 4:
             if (livros.Count == 0)
             {
@@ -136,13 +137,9 @@ do
     }
 } while (opcao != 5);
 
-StreamWriter writer = new StreamWriter(fullPath, append: true);
+StreamWriter writer = new StreamWriter(fullPath);
 foreach (Livro l in livros)
 {
-    writer.WriteLine("-----------------------------------------");
-    writer.WriteLine(l.getTitulo());
-    writer.WriteLine(l.getAutor());
-    writer.WriteLine(l.getCategoria());
-    writer.WriteLine("-----------------------------------------\n");
+    writer.WriteLine($"{l.getTitulo()},{l.getAutor()},{l.getCategoria()}");
 }
 writer.Close();
