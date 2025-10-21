@@ -115,7 +115,19 @@ do
             }
             else
             {
+                Console.WriteLine("Digite o título do livro para remover do estoque: ");
+                string tituloRemover = Console.ReadLine()!;
 
+                var livroRemover = livros.Find(l => l.getTitulo() == tituloRemover);
+                if (livroRemover != null)
+                {
+                    livros.Remove(livroRemover);
+                    Console.WriteLine("Livro removido com sucesso!");
+                }
+                else
+                {
+                    Console.WriteLine("Livro não encontrado.");
+                }
             }
             break;
         case 4:
@@ -125,7 +137,22 @@ do
             }
             else
             {
+                Console.WriteLine("Digite o título do livro para alterar o nome: ");
+                string tituloAlterar = Console.ReadLine()!;
 
+                var livroAlterar = livros.Find(l => l.getTitulo() == tituloAlterar);
+                if (livroAlterar != null)
+                {
+                    Console.Write("Digite o novo título: ");
+                    string novoTitulo = Console.ReadLine()!;
+
+                    livroAlterar.setTitulo(novoTitulo);
+                    Console.WriteLine("Título alterado com sucesso!\n");
+                }
+                else
+                {
+                    Console.WriteLine("Livro não encontrado!\n");
+                }
             }
             break;
         case 5:
